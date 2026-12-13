@@ -1,0 +1,22 @@
+# Shako deploys this repository with this workflow. At each push to the branch of a CI, Shako starts it with the
+# target VMs of the CI. On each VM, one job runs deploy.sh of the repository, one VM after the other.
+# At its end, the job stops each process that it started: start a server with systemd, for example
+# systemd-run --user --unit=app --collect <command>.
+name: Shako deploy
+on:
+  workflow_dispatch:
+    inputs:
+      vms:
+        description: The target VMs, as a JSON list. Shako gives it.
+        required: true
+jobs:
+  deploy:
+    strategy:
+      max-parallel: 1
+      matrix:
+        vm: ${{ fromJSON(inputs.vms) }}
+    runs-on: shako-${{ matrix.vm }}
+    concurrency: shako-${{ matrix.vm }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash deploy.sh
