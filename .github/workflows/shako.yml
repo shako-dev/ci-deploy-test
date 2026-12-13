@@ -1,7 +1,8 @@
 # Shako deploys this repository with this workflow. At each push to the branch of a CI, Shako starts it with the
-# target VMs of the CI. On each VM, one job runs deploy.sh of the repository, one VM after the other.
-# At its end, the job stops each process that it started: start a server with systemd, for example
-# systemd-run --user --unit=app --collect <command>.
+# target VMs of the CI. On each VM, one job runs deploy.sh of the repository, one VM after the other. When the job
+# of a VM fails, GitHub cancels the jobs of the next VMs.
+# At its end, a job stops each process that it started. So deploy.sh runs a server as a systemd service: for example,
+# it writes /etc/systemd/system/app.service with sudo, then runs sudo systemctl restart app.
 name: Shako deploy
 on:
   workflow_dispatch:
