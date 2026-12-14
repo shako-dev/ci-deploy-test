@@ -1,0 +1,11 @@
+# Put this file, named shako.toml, at the root of your CI's branch.
+# On each push, each target VM gets the commit into /home/shako/github/<CI>,
+# runs buildCommand there, then restarts startCommand as the service shako-<CI>.
+# Both run in a login bash as the user shako. Give one or both.
+# Docs: https://shako.dev/docs/ci.md
+
+[build]
+buildCommand = "python3 build.py"
+
+[deploy]
+startCommand = "python3 app.py"
