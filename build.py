@@ -1,7 +1,7 @@
 """The build: it writes version.txt with the version and the commit."""
 import subprocess
 
-VERSION = "4"
+VERSION = "5"
 sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 with open("version.txt", "w") as f:
     f.write(f"version {VERSION} ({sha})\n")
