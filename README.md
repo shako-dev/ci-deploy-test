@@ -1,3 +1,3 @@
 # ci-deploy-test
 
-A test repository of Shako CI/CD: a push to main deploys deploy.sh to the target VMs.
+A test app for Shako CI. `build.py` writes `version.txt`, and `app.py` shows it on port 8080.
